@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Fat Loss Diet Plan</title>
+    <!-- Modern Typography: Google Fonts (Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icon Font: Phosphor Icons for simple clean icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+        
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-box">
+                <i class="ph-fill ph-leaf logo-icon"></i>
+            </div>
+            <h1>Kerala Diet Planner</h1>
+            <p>Your personalized, simple, and healthy fat-loss journey.</p>
+        </header>
+
+        <!-- INPUT SECTION -->
+        <section id="input-section" class="card active">
+            <form id="diet-form">
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" placeholder="e.g. 25" required min="12" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" placeholder="e.g. 70" required min="30" max="250" step="0.1">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="activity">Activity Level</label>
+                    <select id="activity" name="activity" required>
+                        <option value="1.2">Sedentary (Little or no exercise)</option>
+                        <option value="1.375">Lightly Active (Exercise 1-3 days/week)</option>
+                        <option value="1.55">Moderately Active (Exercise 3-5 days/week)</option>
+                        <option value="1.725">Very Active (Hard exercise 6-7 days/week)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Diet Preference</label>
+                    <div class="radio-group">
+                        <input type="radio" id="veg" name="preference" value="veg" required>
+                        <label for="veg" class="radio-label">
+                            <i class="ph ph-carrot"></i> Vegetarian
+                        </label>
+
+                        <input type="radio" id="nonveg" name="preference" value="nonveg" required checked>
+                        <label for="nonveg" class="radio-label">
+                            <i class="ph ph-fish-simple"></i> Non-Vegetarian
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="pace">Pace of Fat Loss</label>
+                    <div class="segments">
+                        <input type="radio" id="pace-slow" name="pace" value="slow">
+                        <label for="pace-slow">Slow</label>
+                        
+                        <input type="radio" id="pace-normal" name="pace" value="normal" checked>
+                        <label for="pace-normal">Normal</label>
+                        
+                        <input type="radio" id="pace-fast" name="pace" value="fast">
+                        <label for="pace-fast">Fast</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="generate-btn">
+                    <span>Generate My Plan</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- RESULT SECTION -->
+        <section id="result-section" class="card hidden">
+            <div class="result-header">
+                <h2>Your Weekly Diet Plan</h2>
+                <p>Based on your details, here are your daily targets:</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-icon c-orange">
+                        <i class="ph-fill ph-fire"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="res-calories">1800</span>
+                        <span class="metric-label">Calories / day</span>
+                    </div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-icon c-blue">
+                        <i class="ph-fill ph-drop"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="res-water">2.5L</span>
+                        <span class="metric-label">Water / day</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plan-container">
+                <div class="plan-header-row">
+                    <div>Day</div>
+                    <div>Breakfast</div>
+                    <div>Lunch</div>
+                    <div>Dinner</div>
+                </div>
+                <!-- Dynamic Content injected here -->
+                <div id="plan-body"></div>
+            </div>
+
+            <!-- Grocery List Container -->
+            <div class="grocery-container">
+                <div class="grocery-header">
+                    <h3><i class="ph-bold ph-shopping-cart"></i> Weekly Grocery List</h3>
+                </div>
+                <ul id="grocery-list" class="grocery-list"></ul>
+            </div>
+
+            <button type="button" class="btn-secondary" id="reset-btn">
+                <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                <span>Generate Again</span>
+            </button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
